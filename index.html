@@ -89,6 +89,18 @@ td.wrap{white-space:normal}
 .st{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#eef0f2;color:var(--muted)}
 .st-merged{background:var(--accent);color:#fff}
 .st-fixed{background:var(--accent-soft);color:var(--accent)}
+/* contact */
+.contact{display:flex;align-items:center;gap:22px;max-width:780px;margin:26px auto 0;padding:16px 22px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.contact .qrs{display:flex;gap:14px;flex:0 0 auto}
+.contact .qr{text-align:center}
+.contact .qr img{width:118px;height:118px;display:block;margin:0 auto}
+.contact .qr span{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+.contact .info{font-size:16px;line-height:1.75}
+.contact .lead{font-weight:600;font-size:17px;margin-bottom:2px}
+.wx-btn{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:999px;background:#07c160;color:#fff;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.wx-btn:hover{background:#06ad56;text-decoration:none}
+.wx-hint{font-size:13px;color:var(--muted);margin-left:6px}
+@media (max-width:760px){.contact{flex-direction:column;text-align:center}}
 /* bibtex */
 .bib{position:relative}
 .bib pre{font-size:13.5px}
@@ -122,6 +134,26 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px;b
     <div class="links">
       <a class="btn" href="https://openreview.net/forum?id=UVJgIo4ZZK" title="Paper on OpenReview"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5z"/></svg>Paper (OpenReview)</a>
       <!-- Add more buttons here: arXiv, Code, Slides, Poster -->
+    </div>
+
+    <div class="contact" id="contact">
+<div class="qrs">
+      <div class="qr">
+        <a href="https://u.wechat.com/EHFy7BnWYRhANtT9aYGxZEw?s=2"><img src="static/images/wechat_qr_crop.jpg" alt="WeChat QR code for Jun Yang"></a>
+        <span>WeChat</span>
+      </div>
+      <div class="qr">
+        <a href="https://www.linkedin.com/in/jun-yang-6579901a7/"><img src="static/images/linkedin_qr.png" alt="LinkedIn QR code for Jun Yang"></a>
+        <span>LinkedIn</span>
+      </div>
+      </div>
+      <div class="info">
+        <div class="lead">Interested in this work or have any questions? Please contact me!</div>
+        <div>Email: <a href="mailto:juny@uchicago.edu">juny@uchicago.edu</a></div>
+        <div>WeChat ID: <code>yjhust2000</code></div>
+        <div>LinkedIn: <a href="https://www.linkedin.com/in/jun-yang-6579901a7/">jun-yang-6579901a7</a></div>
+        <a class="wx-btn" href="#contact" onclick="openWeChat();return false;">Copy ID &amp; open WeChat</a><span class="wx-hint" id="wx-hint"></span>
+      </div>
     </div>
 
     <p class="tldr"><b>TL;DR</b> Performance benchmarks for coding agents expose only one or a few workloads per task, and these workloads act as both the optimization feedback and the final evaluation. Agents can therefore obtain large reported speedups by exploiting properties of the observed inputs rather than resolving the underlying bottleneck, and the benchmark ends up rewarding agents that specialize to it. We build <b>WorkloadPro</b>, which expands SWE-fficiency Lite and GSO with 5,027 held-out workloads, and find that reported improvements are inflated and agent rankings can reverse. We then propose <b>APO</b>, which generates guardrail workloads at test time and explores multiple optimization targets before refining one, producing patches that generalize better.</p>
@@ -313,6 +345,15 @@ timeit.repeat(workload, number=<span class="n">10</span>, repeat=<span class="n"
 </footer>
 
 <script>
+function openWeChat(){
+  const id='yjhust2000', hint=document.getElementById('wx-hint');
+  (navigator.clipboard?navigator.clipboard.writeText(id):Promise.reject())
+    .then(()=>{hint.textContent='ID copied. Paste it in WeChat search.';})
+    .catch(()=>{hint.textContent='WeChat ID: '+id;});
+  const ua=navigator.userAgent;
+  if(/MicroMessenger/i.test(ua)){location.href='https://u.wechat.com/EHFy7BnWYRhANtT9aYGxZEw?s=2';}
+  else if(/Android|iPhone|iPad|iPod/i.test(ua)){setTimeout(()=>{location.href='weixin://';},300);}
+}
 function copyBib(b){
   const t=document.getElementById('bibtext').innerText;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{});
